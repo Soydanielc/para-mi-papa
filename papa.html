@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+<title>Para Papá ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@700&display=swap"
+rel="stylesheet">
+  <style>
+
+  *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  }
+
+  body{
+
+  height:100vh;
+
+  overflow:hidden;
+
+  font-family:Poppins;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  position:relative;
+
+  background:
+
+  radial-gradient(circle at top,
+  #4f6484,
+  transparent 40%),
+
+  linear-gradient(
+  180deg,
+  #111827,
+  #1c2433
+  );
+
+  }
+
+  /* niebla */
+
+  body::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:-40%;
+
+  background:
+  radial-gradient(
+  rgba(255,255,255,.04),
+  transparent
+  );
+
+  filter:blur(50px);
+
+  animation:
+  mist 22s linear infinite;
+
+  }
+
+  @keyframes mist{
+
+  50%{
+  transform:
+  translate(5%,2%);
+  }
+
+  }
+
+  /* pelotas */
+
+  .ball{
+
+  position:absolute;
+
+  font-size:28px;
+
+  opacity:.12;
+
+  animation:
+  float linear infinite;
+
+  }
+
+  @keyframes float{
+
+  0%{
+  transform:
+  translateY(110vh);
+  }
+
+  100%{
+  transform:
+  translateY(-150px);
+  }
+
+  }
+
+  /* platos */
+
+  .plate{
+
+  position:absolute;
+
+  width:100px;
+  height:100px;
+
+  border-radius:50%;
+
+  background:
+
+  radial-gradient(
+  rgba(255,255,255,.12),
+  transparent
+  );
+
+  box-shadow:
+  0 0 25px rgba(255,255,255,.08);
+
+  }
+
+  .plate::after{
+
+  content:"";
+
+  position:absolute;
+
+  inset:14px;
+
+  border-radius:50%;
+
+  border:
+  1px solid rgba(255,255,255,.15);
+
+  }
+
+  /* carta */
+
+  .card{
+
+  position:relative;
+
+  width:min(92vw,650px);
+
+  padding:
+
+  70px
+  32px
+  40px;
+
+  background:
+  rgba(255,255,255,.09);
+
+  backdrop-filter:
+  blur(12px);
+
+  border-radius:
+
+  70px
+  70px
+  30px
+  30px;
+
+  border:
+  1px solid rgba(255,255,255,.14);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,.3);
+
+  }
+
+  /* gorro */
+
+  .card::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:-55px;
+
+  left:50%;
+
+  transform:
+  translateX(-50%);
+
+  width:220px;
+
+  height:120px;
+
+  background:
+  rgba(255,255,255,.12);
+
+  border-radius:50%;
+
+  }
+
+  h1{
+
+  font-family:
+  Playfair Display;
+
+  text-align:center;
+
+  color:white;
+
+  font-size:
+  clamp(1.8rem,6vw,2.4rem);
+
+  margin-bottom:25px;
+
+  }
+
+  .message{
+
+  white-space:pre-wrap;
+
+  color:white;
+
+  font-size:
+
+  clamp(
+  .95rem,
+  3.8vw,
+  1.15rem
+  );
+
+  line-height:1.9;
+
+  text-align:center;
+
+  min-height:240px;
+
+  }
+
+  .letter{
+
+  opacity:0;
+
+  animation:
+  appear .7s forwards;
+
+  }
+
+  @keyframes appear{
+
+  0%{
+
+  opacity:0;
+
+  filter:
+  blur(10px);
+
+  transform:
+  translateY(8px);
+
+  }
+
+  100%{
+
+  opacity:1;
+
+  filter:none;
+
+  transform:none;
+
+  }
+
+  }
+
+  .signature{
+
+  margin-top:25px;
+
+  text-align:center;
+
+  color:
+  rgba(255,255,255,.7);
+
+  }
+
+  /* movil */
+
+  @media(max-width:600px){
+
+  .card{
+
+  padding:
+  60px 22px 32px;
+
+  }
+
+  }
+
+  </style>
+</head>
+
+<body>
+  <div class="plate"style="left:6%;top:15%;"></div>
+
+  <div class="plate"style="right:8%;bottom:12%;"></div>
+
+  <div class="card">
+
+  <h1>Para Papá 👨‍🍳</h1>
+
+  <div class="message" id="msg"></div>
+    <div class="signature">
+    Con cariño,<br>
+    Daniel Cadena
+    </div>
+  </div>
+
+  <script>
+
+  /*CAMBIA SOLO ESTE TEXTO*/
+
+  const texto=`
+Papá:
+
+Sé que ya es tarde en el día, pero quería aprovechar el tiempo para hacerte algo, y pues… aplicar los conocimientos que, a través de tu esfuerzo, he podido adquirir.
+
+Quisiera hacerte algo mejor, algo más complejo y bello. Tengo muchas ideas, pero… al final de cuentas, apenas estoy empezando a aprender, y esto es lo más lindo que sé hacer hasta ahora.
+
+Gracias por todo tu apoyo, por tu preocupación constante y por tu amor hacia mí. Gracias por cada momento que me has dedicado y por las comidas que nos preparabas. Sé que era muy mala boca… y por eso, muchas gracias por cocinar siempre tan riquísimo con tanto cariño.
+
+Gracias por ser mi padre, gracias por existir.
+
+Te quiero mucho.
+  `;
+
+  const box=
+  document.getElementById(
+  "msg"
+  );
+
+  let i=0;
+
+  function escribir(){
+
+  if(i>=texto.length)
+  return;
+
+  const s=
+  document.createElement(
+  "span"
+  );
+
+  s.className=
+  "letter";
+
+  s.textContent=
+  texto[i];
+
+  s.style.animationDelay=
+  "0ms";
+
+  box.appendChild(s);
+
+  i++;
+
+  setTimeout(
+  escribir,
+  24
+  );
+
+  }
+
+  escribir();
+
+  /* pocas pelotas */
+
+  for(
+  let i=0;
+  i<6;
+  i++
+  ){
+
+  let b=
+  document.createElement(
+  "div"
+  );
+
+  b.className=
+  "ball";
+
+  b.innerHTML=
+  "⚽";
+
+  b.style.left=
+  Math.random()*100+"vw";
+
+  b.style.animationDuration=
+  (18+
+  Math.random()*14)
+  +"s";
+
+  document.body.appendChild(
+  b
+  );
+
+  }
+
+  </script>
+
+</body>
+</html>
