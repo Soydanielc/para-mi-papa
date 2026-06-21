@@ -1,331 +1,457 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
+
 <title>Para Papá ❤️</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@700&display=swap"
 rel="stylesheet">
-  <style>
 
-  *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  }
+<style>
 
-  body{
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-  height:100vh;
-
-  overflow:hidden;
-
-  font-family:Poppins;
-
+body{
+  min-height:100vh;
+  overflow-y:auto;
+  overflow-x:hidden;
   display:flex;
-
   justify-content:center;
-
   align-items:center;
-
+  font-family:Poppins;
+  background:linear-gradient(180deg,#151d2d,#222d41);
   position:relative;
+}
 
-  background:
+/* Fondo suave */
 
-  radial-gradient(circle at top,
-  #4f6484,
-  transparent 40%),
+body::before{
 
-  linear-gradient(
-  180deg,
-  #111827,
-  #1c2433
-  );
+content:"";
 
-  }
+position:absolute;
 
-  /* niebla */
+inset:0;
 
-  body::before{
+background:
 
-  content:"";
+radial-gradient(
+circle at top,
+rgba(255,255,255,.05),
+transparent 45%
+);
 
-  position:absolute;
+}
 
-  inset:-40%;
+/* pelotas quietas */
 
-  background:
-  radial-gradient(
-  rgba(255,255,255,.04),
-  transparent
-  );
+.ball{
 
-  filter:blur(50px);
+position:absolute;
 
-  animation:
-  mist 22s linear infinite;
+font-size:24px;
 
-  }
+opacity:.10;
 
-  @keyframes mist{
+transform-origin:center;
 
-  50%{
-  transform:
-  translate(5%,2%);
-  }
+animation:
 
-  }
+waterFloat
 
-  /* pelotas */
+14s
 
-  .ball{
+ease-in-out
 
-  position:absolute;
+infinite;
 
-  font-size:28px;
+will-change:
+transform;
 
-  opacity:.12;
+}
 
-  animation:
-  float linear infinite;
+@keyframes waterFloat{
 
-  }
+0%{
 
-  @keyframes float{
+transform:
+translate(0,0)
+rotate(0deg);
 
-  0%{
-  transform:
-  translateY(110vh);
-  }
+}
 
-  100%{
-  transform:
-  translateY(-150px);
-  }
+25%{
 
-  }
+transform:
+translate(4px,-6px)
+rotate(3deg);
 
-  /* platos */
+}
 
-  .plate{
+50%{
 
-  position:absolute;
+transform:
+translate(-3px,-10px)
+rotate(-3deg);
 
-  width:100px;
-  height:100px;
+}
 
-  border-radius:50%;
+75%{
 
-  background:
+transform:
+translate(5px,-4px)
+rotate(2deg);
 
-  radial-gradient(
-  rgba(255,255,255,.12),
-  transparent
-  );
+}
 
-  box-shadow:
-  0 0 25px rgba(255,255,255,.08);
+100%{
 
-  }
+transform:
+translate(0,0)
+rotate(0deg);
 
-  .plate::after{
+}
 
-  content:"";
+}
 
-  position:absolute;
+@keyframes idle{
 
-  inset:14px;
+0%{
+transform:
+translateY(0)
+rotate(0);
+}
 
-  border-radius:50%;
+50%{
+transform:
+translateY(-8px)
+rotate(12deg);
+}
 
-  border:
-  1px solid rgba(255,255,255,.15);
+100%{
+transform:
+translateY(0)
+rotate(0);
+}
 
-  }
+}
 
-  /* carta */
+/* platos */
 
-  .card{
+.plate{
 
-  position:relative;
+position:absolute;
 
-  width:min(92vw,650px);
+width:170px;
 
-  padding:
+height:170px;
 
-  70px
-  32px
-  40px;
+border-radius:50%;
 
-  background:
-  rgba(255,255,255,.09);
+background:
 
-  backdrop-filter:
-  blur(12px);
+radial-gradient(
 
-  border-radius:
+circle,
 
-  70px
-  70px
-  30px
-  30px;
+rgba(255,255,255,.06),
 
-  border:
-  1px solid rgba(255,255,255,.14);
+rgba(255,255,255,.02),
 
-  box-shadow:
-  0 20px 60px rgba(0,0,0,.3);
+transparent 75%
 
-  }
+);
 
-  /* gorro */
+filter:
 
-  .card::before{
+blur(18px);
 
-  content:"";
+opacity:.75;
 
-  position:absolute;
+animation:
 
-  top:-55px;
+halo
 
-  left:50%;
+20s
 
-  transform:
-  translateX(-50%);
+ease-in-out
 
-  width:220px;
+infinite;
 
-  height:120px;
+}
 
-  background:
-  rgba(255,255,255,.12);
+.plate::after{
 
-  border-radius:50%;
+display:none;
 
-  }
+}
 
-  h1{
+@keyframes halo{
 
-  font-family:
-  Playfair Display;
+50%{
 
-  text-align:center;
+transform:
 
-  color:white;
+scale(1.08)
 
-  font-size:
-  clamp(1.8rem,6vw,2.4rem);
+translateY(-6px);
 
-  margin-bottom:25px;
+opacity:.55;
 
-  }
+}
 
-  .message{
+}
 
-  white-space:pre-wrap;
+.plate::after{
 
-  color:white;
+content:"";
 
-  font-size:
+position:absolute;
 
-  clamp(
-  .95rem,
-  3.8vw,
-  1.15rem
-  );
+inset:12px;
 
-  line-height:1.9;
+border-radius:50%;
 
-  text-align:center;
+border:
+1px solid
+rgba(255,255,255,.08);
 
-  min-height:240px;
+}
 
-  }
+/* carta */
 
-  .letter{
+.card{
 
-  opacity:0;
+position:relative;
 
-  animation:
-  appear .7s forwards;
+width:min(
+92vw,
+640px
+);
 
-  }
+padding:
 
-  @keyframes appear{
+65px
+24px
+32px;
 
-  0%{
+background:
+rgba(
+255,
+255,
+255,
+.08
+);
 
-  opacity:0;
+border:
+1px solid
+rgba(
+255,
+255,
+255,
+.10
+);
 
-  filter:
-  blur(10px);
+border-radius:
 
-  transform:
-  translateY(8px);
+65px
+65px
+28px
+28px;
 
-  }
+}
 
-  100%{
+/* gorro */
 
-  opacity:1;
+.card::before{
 
-  filter:none;
+content:"";
 
-  transform:none;
+position:absolute;
 
-  }
+top:-45px;
 
-  }
+left:50%;
 
-  .signature{
+transform:
+translateX(-50%);
 
-  margin-top:25px;
+width:220px;
 
-  text-align:center;
+height:100px;
 
-  color:
-  rgba(255,255,255,.7);
+background:
 
-  }
+rgba(
+255,
+255,
+255,
+.10
+);
 
-  /* movil */
+border-radius:50%;
 
-  @media(max-width:600px){
+}
 
-  .card{
+h1{
 
-  padding:
-  60px 22px 32px;
+text-align:center;
 
-  }
+color:white;
 
-  }
+font-family:
+Playfair Display;
 
-  </style>
+font-size:
+
+clamp(
+2rem,
+6vw,
+2.6rem
+);
+
+margin-bottom:24px;
+
+}
+
+/* NUEVA ANIMACION */
+
+.message{
+
+white-space:pre-wrap;
+
+overflow-wrap:break-word;
+
+line-height:1.9;
+
+color:white;
+
+text-align:center;
+
+font-size:
+
+clamp(
+1rem,
+4vw,
+1.15rem
+);
+
+opacity:1;
+
+min-height:220px;
+
+}
+
+@keyframes showText{
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+.signature{
+
+margin-top:26px;
+
+text-align:center;
+
+color:
+
+rgba(
+255,
+255,
+255,
+.7
+);
+
+font-size:.95rem;
+
+}
+
+</style>
+
 </head>
 
 <body>
-  <div class="plate"style="left:6%;top:15%;"></div>
 
-  <div class="plate"style="right:8%;bottom:12%;"></div>
+<!-- menos elementos -->
 
-  <div class="card">
+<div class="ball"
+style="
+left:12%;
+top:18%;
+">
+⚽
+</div>
 
-  <h1>Para Papá 👨‍🍳</h1>
+<div class="ball"
+style="
+right:14%;
+top:26%;
+animation-delay:3s;
+">
+⚽
+</div>
 
-  <div class="message" id="msg"></div>
-    <div class="signature">
-    Con cariño,<br>
-    Daniel Cadena
-    </div>
-  </div>
+<div class="ball"
+style="
+left:18%;
+bottom:15%;
+animation-delay:6s;
+">
+⚽
+</div>
 
-  <script>
+<div class="plate"
+style="
+left:8%;
+top:14%;
+">
+</div>
 
-  /*CAMBIA SOLO ESTE TEXTO*/
+<div class="plate"
+style="
+right:8%;
+bottom:12%;
+">
+</div>
 
-  const texto=`
+<div class="card">
+
+<h1>
+Para Papá 👨‍🍳
+</h1>
+
+<div
+class="message"
+id="texto">
+</div>
+
+<div class="signature">
+
+Con cariño,<br>
+Tu hijo, Daniel Cadena
+
+</div>
+
+</div>
+
+<script>
+
+const mensaje=`
 Papá:
 
 Sé que ya es tarde en el día, pero quería aprovechar el tiempo para hacerte algo, y pues… aplicar los conocimientos que, a través de tu esfuerzo, he podido adquirir.
@@ -337,81 +463,38 @@ Gracias por todo tu apoyo, por tu preocupación constante y por tu amor hacia m�
 Gracias por ser mi padre, gracias por existir.
 
 Te quiero mucho.
-  `;
+`;
 
-  const box=
-  document.getElementById(
-  "msg"
-  );
+const caja=
+document.getElementById(
+"texto"
+);
 
-  let i=0;
+let i=0;
 
-  function escribir(){
+function escribir(){
 
-  if(i>=texto.length)
-  return;
+if(i<mensaje.length){
 
-  const s=
-  document.createElement(
-  "span"
-  );
+caja.textContent+=
+mensaje[i];
 
-  s.className=
-  "letter";
+i++;
 
-  s.textContent=
-  texto[i];
+setTimeout(
+escribir,
+18
+);
 
-  s.style.animationDelay=
-  "0ms";
+}
 
-  box.appendChild(s);
+}
 
-  i++;
+setTimeout(
+escribir,
+500
+);
 
-  setTimeout(
-  escribir,
-  24
-  );
-
-  }
-
-  escribir();
-
-  /* pocas pelotas */
-
-  for(
-  let i=0;
-  i<6;
-  i++
-  ){
-
-  let b=
-  document.createElement(
-  "div"
-  );
-
-  b.className=
-  "ball";
-
-  b.innerHTML=
-  "⚽";
-
-  b.style.left=
-  Math.random()*100+"vw";
-
-  b.style.animationDuration=
-  (18+
-  Math.random()*14)
-  +"s";
-
-  document.body.appendChild(
-  b
-  );
-
-  }
-
-  </script>
-
+</script>
 </body>
 </html>
